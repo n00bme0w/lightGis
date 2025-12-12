@@ -14,13 +14,17 @@ PathItem::PathItem(long long f_node, long long t_node, const QGeoPath &path, con
     QVector<qreal> pattern;
     pattern << 4.0 << 1.0;
     pen.setDashPattern(pattern);
-    pen.setColor(Qt::white);
-    pen.setBrush(Qt::black);
-    pen.setCapStyle(Qt::FlatCap);
-    pen.setJoinStyle(Qt::MiterJoin);
+    // 使用炫彩的青色和紫色渐变效果
+    QLinearGradient gradient(0, 0, 100, 100);
+    gradient.setColorAt(0, QColor("#667EEA"));  // 紫蓝色
+    gradient.setColorAt(0.5, QColor("#764BA2")); // 紫色
+    gradient.setColorAt(1, QColor("#F093FB"));   // 粉紫色
+    pen.setBrush(gradient);
+    pen.setColor(QColor("#667EEA"));
+    pen.setCapStyle(Qt::RoundCap);
+    pen.setJoinStyle(Qt::RoundJoin);
     setZValue(1);
-    pen.setWidthF(4.0);
-    pen.setWidthF(Qt::DashLine);
+    pen.setWidthF(5.0);
     pen.setCosmetic(true);
     this->setPen(pen);
 
@@ -54,25 +58,33 @@ void PathItem::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 void PathItem::setHighlight(bool hl) {
     QPen pen;
     if (hl) {
-        // QVector<qreal> pattern;
-        // pattern << 4.0 << 1.0;
-        // pen.setDashPattern(pattern);
-        pen.setColor(QColorConstants::Svg::gold);
-        pen.setBrush(QColorConstants::Svg::gold);
-        setZValue(1);
-        pen.setWidthF(6);
+        // 高亮时使用炫彩的橙红渐变
+        QLinearGradient gradient(0, 0, 100, 100);
+        gradient.setColorAt(0, QColor("#F093FB"));  // 粉紫色
+        gradient.setColorAt(0.5, QColor("#F5576C")); // 红色
+        gradient.setColorAt(1, QColor("#FD8451"));   // 橙色
+        pen.setBrush(gradient);
+        pen.setColor(QColor("#FFD700")); // 金色边缘
+        setZValue(2);
+        pen.setWidthF(8);
+        pen.setCapStyle(Qt::RoundCap);
+        pen.setJoinStyle(Qt::RoundJoin);
         pen.setCosmetic(true);
         this->setPen(pen);
     } else {
         QVector<qreal> pattern;
         pattern << 4.0 << 1.0;
         pen.setDashPattern(pattern);
-        pen.setColor(Qt::white);
-        pen.setBrush(Qt::black);
-        pen.setCapStyle(Qt::FlatCap);
-        pen.setJoinStyle(Qt::MiterJoin);
-        pen.setWidthF(4.0);
-        pen.setWidthF(Qt::DashLine);
+        // 使用炫彩的青色和紫色渐变效果
+        QLinearGradient gradient(0, 0, 100, 100);
+        gradient.setColorAt(0, QColor("#667EEA"));  // 紫蓝色
+        gradient.setColorAt(0.5, QColor("#764BA2")); // 紫色
+        gradient.setColorAt(1, QColor("#F093FB"));   // 粉紫色
+        pen.setBrush(gradient);
+        pen.setColor(QColor("#667EEA"));
+        pen.setCapStyle(Qt::RoundCap);
+        pen.setJoinStyle(Qt::RoundJoin);
+        pen.setWidthF(5.0);
         pen.setCosmetic(true);
         this->setPen(pen);
     }

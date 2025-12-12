@@ -71,4 +71,27 @@ RegionItem::RegionItem(const QGeoPolygon &polygon, const long long id) {
     path.closeSubpath();
 
     this->setPath(path);
+    
+    // 为区域添加炫彩渐变填充
+    QLinearGradient gradient(0, 0, size_.width(), size_.height());
+    gradient.setColorAt(0, QColor(102, 126, 234, 180));    // #667EEA with transparency
+    gradient.setColorAt(0.25, QColor(118, 75, 162, 180));  // #764BA2 with transparency
+    gradient.setColorAt(0.5, QColor(240, 147, 251, 180));  // #F093FB with transparency
+    gradient.setColorAt(0.75, QColor(245, 87, 108, 180));  // #F5576C with transparency
+    gradient.setColorAt(1, QColor(253, 132, 81, 180));     // #FD8451 with transparency
+    
+    QBrush brush(gradient);
+    this->setBrush(brush);
+    
+    // 设置炫彩边框
+    QPen pen;
+    pen.setColor(QColor("#FF6B9D")); // 粉红色边框
+    pen.setWidthF(2.5);
+    pen.setCosmetic(true);
+    pen.setCapStyle(Qt::RoundCap);
+    pen.setJoinStyle(Qt::RoundJoin);
+    this->setPen(pen);
+    
+    // 设置悬停效果
+    this->setAcceptHoverEvents(true);
 }

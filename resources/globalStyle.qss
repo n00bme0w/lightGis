@@ -1,18 +1,21 @@
-/* 全局基础样式 */
+/* 全局基础样式 - 炫彩版 */
 QWidget {
     font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
     font-size: 10pt;
-    color: #2C3E50;
-    background-color: #F8F9FA;
-    selection-background-color: #3498DB;
+    color: #1A1A2E;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #E8F5FF, stop:0.5 #F0E6FF, stop:1 #FFE6F0);
+    selection-background-color: #FF6B9D;
     selection-color: #FFFFFF;
 }
 
 /* 菜单栏样式 */
 QMenuBar {
-    background-color: #FFFFFF;
-    border-bottom: 1px solid #E0E0E0;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #667EEA, stop:1 #764BA2);
+    border-bottom: 2px solid #FF6B9D;
     padding: 2px 4px;
+    color: #FFFFFF;
 }
 
 QMenuBar::item {
@@ -20,43 +23,50 @@ QMenuBar::item {
     padding: 5px 10px;
     margin: 2px;
     border-radius: 4px;
+    color: #FFFFFF;
 }
 
 QMenuBar::item:selected {
-    background-color: #EBF5FB;
+    background-color: rgba(255, 255, 255, 0.3);
 }
 
 QMenu {
-    background-color: #FFFFFF;
-    border: 1px solid #E0E0E0;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #667EEA, stop:1 #764BA2);
+    border: 2px solid #FF6B9D;
     padding: 4px 0;
-    border-radius: 6px;
+    border-radius: 8px;
+    color: #FFFFFF;
 }
 
 QMenu::item:selected {
-    background-color: #3498DB;
-    color: white;
+    background-color: #F093FB;
+    color: #1A1A2E;
     border-radius: 4px;
 }
 
-/* 按钮样式 */
+/* 按钮样式 - 渐变炫彩 */
 QPushButton {
-    background-color: #3498DB;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #667EEA, stop:0.5 #764BA2, stop:1 #F093FB);
     color: white;
     border: none;
     padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: 8px;
     min-height: 24px;
-    font-weight: 500;
+    font-weight: 600;
     outline: 0;
 }
 
 QPushButton:hover {
-    background-color: #2980B9;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #F093FB, stop:0.5 #F5576C, stop:1 #FD8451);
+    border: 2px solid #FFD700;
 }
 
 QPushButton:pressed {
-    background-color: #2573A6;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #4FACFE, stop:1 #00F2FE);
     padding: 7px 11px 5px 13px;
 }
 
@@ -69,67 +79,83 @@ QPushButton:disabled {
 QLabel {
     padding: 2px 4px;
     background-color: transparent;
-    font-weight: 400;
+    font-weight: 500;
+    color: #2C3E50;
 }
 
-/* 列表视图样式 */
+/* 列表视图样式 - 彩虹色 */
 QListView {
-    alternate-background-color: #F1F2F3;
+    alternate-background-color: #FFE6F0;
     background-color: #FFFFFF;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
+    border: 3px solid #667EEA;
+    border-radius: 8px;
     padding: 2px;
 }
 
 QListView::item:selected {
-    background-color: #3498DB;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #667EEA, stop:1 #F093FB);
     color: white;
     border-radius: 4px;
 }
 
 QListView::item:hover {
-    background-color: #EBF5FB;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #FFE6F0, stop:1 #E8F5FF);
 }
 
 /* 表格视图样式 */
 QTableView {
-    gridline-color: #DDE0E3;
+    gridline-color: #FF6B9D;
     background-color: #FFFFFF;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
-    selection-background-color: #3498DB;
+    border: 3px solid #667EEA;
+    border-radius: 8px;
+    selection-background-color: #F093FB;
 }
 
 QTableView::item:selected {
     color: white;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #667EEA, stop:1 #764BA2);
 }
 
 QTableView QHeaderView::section {
-    background-color: #F1F2F3;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #667EEA, stop:0.5 #764BA2, stop:1 #F093FB);
     padding: 6px;
-    border: 1px solid #E0E0E0;
-    font-weight: 600;
+    border: 1px solid #FF6B9D;
+    font-weight: 700;
+    color: #FFFFFF;
 }
 
-/* 图形场景样式（通过视图继承） */
+/* 图形场景样式（通过视图继承） - 炫彩背景 */
 QGraphicsView {
-    background-color: #F8F9FA;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #E0F7FA, stop:0.33 #F3E5F5, 
+                                stop:0.66 #FFF9C4, stop:1 #FFE0B2);
+    border: 3px solid #667EEA;
+    border-radius: 10px;
     padding: 2px;
 }
 
-/* 滚动条样式 */
+/* 滚动条样式 - 彩虹渐变 */
 QScrollBar:vertical {
-    background: #F1F2F3;
-    width: 12px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #E8F5FF, stop:1 #FFE6F0);
+    width: 14px;
     margin: 0px;
 }
 
 QScrollBar::handle:vertical {
-    background: #C0C0C0;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #667EEA, stop:0.5 #F093FB, stop:1 #FF6B9D);
     min-height: 20px;
-    border-radius: 6px;
+    border-radius: 7px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #F093FB, stop:1 #FD8451);
 }
 
 QScrollBar::add-line, QScrollBar::sub-line {
@@ -140,24 +166,29 @@ QScrollBar::add-page, QScrollBar::sub-page {
     background: none;
 }
 
-/* 工具提示样式 */
+/* 工具提示样式 - 炫彩 */
 QToolTip {
-    background-color: #3498DB;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #667EEA, stop:1 #764BA2);
     color: white;
-    border: 1px solid #2573A6;
-    padding: 4px 8px;
-    border-radius: 4px;
+    border: 2px solid #FFD700;
+    padding: 6px 10px;
+    border-radius: 6px;
     opacity: 200;
+    font-weight: 600;
 }
+
 /* 下拉框基础样式 */
 QComboBox {
-    background-color: #FFFFFF;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #FFFFFF, stop:1 #F0E6FF);
+    border: 2px solid #667EEA;
+    border-radius: 8px;
     padding: 4px 8px;
     padding-right: 20px; /* 为下拉箭头留空间 */
     min-height: 24px;
     font-size: 10pt;
+    color: #2C3E50;
 }
 
 /* 下拉框下拉菜单样式 */
@@ -175,23 +206,27 @@ QComboBox::down-arrow {
 
 /* 下拉框悬停和焦点样式 */
 QComboBox:hover {
-    border-color: #3498DB;
+    border-color: #FF6B9D;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #FFE6F0, stop:1 #E8F5FF);
 }
 
 QComboBox:focus {
-    border-color: #3498DB;
+    border-color: #F093FB;
     outline: 0;
-    background-color: #EBF5FB;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #F0E6FF, stop:1 #FFE6F0);
 }
 
 /* 下拉框菜单样式（继承自QMenu） */
 QComboBox QAbstractItemView {
     outline: 0px;
-    background-color: #FFFFFF;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
-    selection-background-color: #3498DB;
-    alternate-background-color: #F1F2F3;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #E8F5FF, stop:1 #FFE6F0);
+    border: 2px solid #667EEA;
+    border-radius: 8px;
+    selection-background-color: #F093FB;
+    alternate-background-color: #FFF9C4;
 }
 
 /* 动作对象样式（菜单项/工具栏按钮） */
@@ -205,16 +240,18 @@ QAction::text {
 
 /* 菜单项快捷键样式 */
 QAction::shortcut {
-    color: #7F8C8D;
+    color: #FFE6F0;
     margin-left: 12px;
     font-size: 9pt;
+    font-weight: 600;
 }
 
 /* 特殊动作类型样式（如分隔符） */
 QAction::separator {
-    background-color: #E0E0E0;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #FF6B9D, stop:1 #FFD700);
     margin: 4px 12px;
-    height: 1px;
+    height: 2px;
 }
 
 /* 工具栏动作样式 */
@@ -226,12 +263,15 @@ QToolBar QComboBox {
 QToolBar QPushButton {
     padding: 2px 8px;
     margin: 2px;
-    background-color: transparent;
-    border: 1px solid transparent;
-    border-radius: 4px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #667EEA, stop:1 #F093FB);
+    border: 2px solid transparent;
+    border-radius: 6px;
+    color: #FFFFFF;
 }
 
 QToolBar QPushButton:hover {
-    background-color: #EBF5FB;
-    border-color: #3498DB;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #F093FB, stop:1 #FD8451);
+    border-color: #FFD700;
 }
